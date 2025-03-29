@@ -8,7 +8,7 @@ import { PremiumPage1Component } from './pages/premium-page1/premium-page1.compo
 import { PremiumPage2Component } from './pages/premium-page2/premium-page2.component';
 import { BetaPageComponent } from './pages/beta-page/beta-page.component';
 
-const routes: Routes = [
+export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'home', component: BetaPageComponent },
   { path: 'admin/page1', component: AdminPage1Component },

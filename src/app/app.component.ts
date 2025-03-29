@@ -11,7 +11,7 @@ import { UserService } from './user.service';
 export class AppComponent implements OnInit {
   @Inject(UserService) private readonly userService?: UserService;
 
-  title = 'azure-static-webapp-demo';
+  title = 'azure-static-webapp-auth';
 
   ngOnInit() {
     this.userService?.fetchUserProfile().catch((error) => {

@@ -18,6 +18,8 @@ export const routes: Routes = [
   { path: 'premium/page1', component: PremiumPage1Component },
   { path: 'premium/page2', component: PremiumPage2Component },
   { path: 'beta', component: BetaPageComponent },
+  { path: 'login', redirectTo: '/.auth/login/aad?post_login_redirect_uri=/' },
+  { path: 'logout', redirectTo: '/.auth/logout' },
   { path: '**', redirectTo: '/home' },
 ];
 

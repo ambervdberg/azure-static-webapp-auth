@@ -1,12 +1,33 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, Inject, OnInit } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { UserService } from './user.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterLink, RouterOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
+  @Inject(UserService) private readonly userService?: UserService;
+
   title = 'azure-static-webapp-demo';
+
+  ngOnInit() {
+    this.userService?.fetchUserProfile().catch((error) => {
+      console.error('Error fetching user profile:', error);
+    });
+  }
+
+  login() {
+    window.location.href = '/login';
+  }
+
+  logout() {
+    window.location.href = '/.auth/logout';
+  }
+
+  hasRole(role: string): boolean {
+    return this.userService?.hasRole(role) ?? false;
+  }
 }

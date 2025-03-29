@@ -9,8 +9,9 @@
   <a routerLink="/beta">Beta Page</a>
 </nav>
 <div class="auth-buttons">
+  @if (!authenticated) {
   <button (click)="login()">Login</button>
-  @if (authenticated) {
+  } @else {
   <button (click)="logout()">Logout</button>
   }
 </div>

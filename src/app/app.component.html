@@ -1,6 +1,6 @@
 <nav>
-  <a routerLink="/home">Home</a> | @if (hasRole('free-user')) {
-  <a routerLink="/free">Free User Page</a> | } @if (hasRole('premium-user')) {
+  <a routerLink="/home">Home</a> | @if (hasRole('free')) {
+  <a routerLink="/free">Free User Page</a> | } @if (hasRole('premium')) {
   <a routerLink="/premium/page1">Premium Page 1</a> |
   <a routerLink="/premium/page2">Premium Page 2</a> | } @if (hasRole('admin')) {
   <a routerLink="/admin/page1">Admin Page 1</a> |

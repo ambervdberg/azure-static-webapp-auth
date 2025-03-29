@@ -27,7 +27,7 @@ export class FeatureFlagService {
   }
 
   private loadBetaFlag(): Promise<void> {
-    return this.fetchFeatureFlag('.appconfig.featureflag/EnableBetaFeature')
+    return this.fetchFeatureFlag('EnableFourthPage')
       .then((flag) => {
         this.isBetaPageEnabled = flag.enabled;
       })
@@ -38,7 +38,7 @@ export class FeatureFlagService {
   }
 
   private loadMaintenanceBannerFlag(): Promise<void> {
-    return this.fetchFeatureFlag('.appconfig.featureflag/ShowMaintenanceBanner')
+    return this.fetchFeatureFlag('ShowMaintenanceBanner')
       .then((flag) => {
         this.showMaintenanceBanner = flag.enabled;
       })
@@ -52,7 +52,7 @@ export class FeatureFlagService {
     flagName: string,
   ): Promise<{ enabled: boolean; description?: string }> {
     return this.appConfigClient
-      .getConfigurationSetting({ key: flagName })
+      .getConfigurationSetting({ key: '.appconfig.featureflag/' + flagName })
       .then((setting) => {
         const value = setting.value ?? '{}';
         return JSON.parse(value);

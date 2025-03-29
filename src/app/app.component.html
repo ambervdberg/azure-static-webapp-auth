@@ -1,3 +1,6 @@
+@if (featureFlagService.showMaintenanceBanner) {
+  <app-maintenance-banner></app-maintenance-banner>
+}
 <nav>
   <a routerLink="/home">Home</a> |
   @if (hasRole(["free", "admin", "premium"])) {

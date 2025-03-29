@@ -10,6 +10,8 @@
 </nav>
 <div class="auth-buttons">
   <button (click)="login()">Login</button>
+  @if (authenticated) {
   <button (click)="logout()">Logout</button>
+  }
 </div>
 <router-outlet></router-outlet>

@@ -24,10 +24,18 @@ export class AppComponent implements OnInit {
   }
 
   logout() {
-    window.location.href = '/.auth/logout';
+    this.userService?.logout();
   }
 
   hasRole(role: string): boolean {
     return this.userService?.hasRole(role) ?? false;
+  }
+
+  isAuthenticated(): boolean {
+    return this.userService?.isAuthenticated() ?? false;
+  }
+
+  get authenticated(): boolean {
+    return this.isAuthenticated();
   }
 }

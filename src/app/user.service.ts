@@ -20,6 +20,16 @@ export class UserService {
     return user?.roles.includes(role);
   }
 
+  isAuthenticated(): boolean {
+    const user = this.getUserProfile();
+    return !!user;
+  }
+
+  logout() {
+    window.location.href = '/.auth/logout';
+    this.setUserProfile(null);
+  }
+
   private getUserProfile() {
     return this.userProfile;
   }

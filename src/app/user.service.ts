@@ -38,6 +38,10 @@ export class UserService {
     this.setUserProfile(null);
   }
 
+  login() {
+    window.location.href = '/.auth/login/aad?post_login_redirect_uri=/';
+  }
+
   private getUserProfile(): UserProfile | null {
     return this.userProfile;
   }

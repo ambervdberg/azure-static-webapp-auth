@@ -10,9 +10,9 @@ import { UserRole } from './user-role.type';
   styleUrl: './app.component.css',
 })
 export class AppComponent implements OnInit {
-  @Inject(UserService) private readonly userService?: UserService;
-
   title = 'azure-static-webapp-auth';
+
+  constructor(private readonly userService: UserService) {}
 
   ngOnInit() {
     this.userService?.fetchUserProfile().catch((error) => {

@@ -1,3 +1,28 @@
-import { Routes } from '@angular/router';
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { AdminPage1Component } from './pages/admin-page1/admin-page1.component';
+import { AdminPage2Component } from './pages/admin-page2/admin-page2.component';
+import { AdminPage3Component } from './pages/admin-page3/admin-page3.component';
+import { FreePageComponent } from './pages/free-page/free-page.component';
+import { PremiumPage1Component } from './pages/premium-page1/premium-page1.component';
+import { PremiumPage2Component } from './pages/premium-page2/premium-page2.component';
+import { BetaPageComponent } from './pages/beta-page/beta-page.component';
 
-export const routes: Routes = [];
+const routes: Routes = [
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: 'home', component: BetaPageComponent },
+  { path: 'admin/page1', component: AdminPage1Component },
+  { path: 'admin/page2', component: AdminPage2Component },
+  { path: 'admin/page3', component: AdminPage3Component },
+  { path: 'free', component: FreePageComponent },
+  { path: 'premium/page1', component: PremiumPage1Component },
+  { path: 'premium/page2', component: PremiumPage2Component },
+  { path: 'beta', component: BetaPageComponent },
+  { path: '**', redirectTo: '/home' },
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule],
+})
+export class AppRoutingModule {}

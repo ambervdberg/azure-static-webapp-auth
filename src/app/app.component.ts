@@ -28,8 +28,10 @@ export class AppComponent implements OnInit {
     this.userService?.logout();
   }
 
-  hasRole(role: UserRole): boolean {
-    return this.userService?.hasRole(role) ?? false;
+  hasRole(role: UserRole | UserRole[]): boolean {
+    return Array.isArray(role)
+      ? role.some((r) => this.userService?.hasRole(r))
+      : this.userService?.hasRole(role) ?? false;
   }
 
   isAuthenticated(): boolean {

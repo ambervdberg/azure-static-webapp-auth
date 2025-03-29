@@ -31,7 +31,7 @@ export class AppComponent implements OnInit {
   hasRole(role: UserRole | UserRole[]): boolean {
     return Array.isArray(role)
       ? role.some((r) => this.userService?.hasRole(r))
-      : this.userService?.hasRole(role) ?? false;
+      : (this.userService?.hasRole(role) ?? false);
   }
 
   isAuthenticated(): boolean {

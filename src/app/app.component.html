@@ -12,6 +12,12 @@
     <a routerLink="/admin/page2">Admin Page 2</a> |
     <a routerLink="/admin/page3">Admin Page 3</a> |
   }
+  @if (featureFlagService.isBetaPageEnabled) {
+    <a routerLink="/beta">Beta Page</a> |
+  }
+  @if (hasRole(["admin", "premium"])) {
+    <a routerLink="/premium">Premium Page</a> |
+  }
   <a routerLink="/beta">Beta Page</a>
 </nav>
 <div class="auth-buttons">

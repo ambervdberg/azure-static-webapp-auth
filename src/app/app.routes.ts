@@ -7,17 +7,23 @@ import { FreePageComponent } from './pages/free-page/free-page.component';
 import { PremiumPage1Component } from './pages/premium-page1/premium-page1.component';
 import { PremiumPage2Component } from './pages/premium-page2/premium-page2.component';
 import { BetaPageComponent } from './pages/beta-page/beta-page.component';
+import { featureFlagGuard } from './guards/feature-flag.guard';
+import { HomeComponent } from './home/home.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
-  { path: 'home', component: BetaPageComponent },
+  { path: 'home', component: HomeComponent },
   { path: 'admin/page1', component: AdminPage1Component },
   { path: 'admin/page2', component: AdminPage2Component },
   { path: 'admin/page3', component: AdminPage3Component },
   { path: 'free', component: FreePageComponent },
   { path: 'premium/page1', component: PremiumPage1Component },
   { path: 'premium/page2', component: PremiumPage2Component },
-  { path: 'beta', component: BetaPageComponent },
+  {
+    path: 'beta',
+    component: BetaPageComponent,
+    canActivate: [featureFlagGuard],
+  },
   { path: 'logout', redirectTo: '/.auth/logout' },
   { path: 'login', redirectTo: '/.auth/login/aad?post_login_redirect_uri=/' },
   { path: '**', redirectTo: '/home' },

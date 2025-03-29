@@ -19,6 +19,13 @@ jobs:
         with:
           submodules: true
           lfs: false
+
+      - name: Inject Environment Variables
+        env:
+          APPCONFIGCONNECTIONSTRING: ${{ secrets.APPCONFIGCONNECTIONSTRING }}
+        run: |
+          sed -i "s/appConfigConnectionString: ''/appConfigConnectionString: '$APPCONFIGCONNECTIONSTRING'/" src/environments/environment.ts
+
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1

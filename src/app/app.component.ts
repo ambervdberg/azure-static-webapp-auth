@@ -1,7 +1,8 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { UserService } from './user.service';
+import { UserService } from './services/user.service';
 import { UserRole } from './user-role.type';
+import { FeatureFlagService } from './services/feature-flag.service';
 
 @Component({
   selector: 'app-root',
@@ -12,7 +13,10 @@ import { UserRole } from './user-role.type';
 export class AppComponent implements OnInit {
   title = 'azure-static-webapp-auth';
 
-  constructor(private readonly userService: UserService) {}
+  constructor(
+    private readonly userService: UserService,
+    public featureFlagService: FeatureFlagService,
+  ) {}
 
   ngOnInit() {
     this.userService?.fetchUserProfile().catch((error) => {

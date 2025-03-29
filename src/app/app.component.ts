@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { UserService } from './user.service';
+import { UserRole } from './user-role.type';
 
 @Component({
   selector: 'app-root',
@@ -27,7 +28,7 @@ export class AppComponent implements OnInit {
     this.userService?.logout();
   }
 
-  hasRole(role: string): boolean {
+  hasRole(role: UserRole): boolean {
     return this.userService?.hasRole(role) ?? false;
   }
 

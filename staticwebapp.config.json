@@ -1,38 +1,24 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": [
-      "/.auth/*"
-    ]
+    "exclude": ["/.auth/*"]
   },
   "routes": [
     {
       "route": "/admin/*",
-      "allowedRoles": [
-        "admin"
-      ]
+      "allowedRoles": ["admin"]
     },
     {
       "route": "/premium/*",
-      "allowedRoles": [
-        "admin",
-        "premium"
-      ]
+      "allowedRoles": ["admin", "premium"]
     },
     {
       "route": "/free",
-      "allowedRoles": [
-        "admin",
-        "premium",
-        "free"
-      ]
+      "allowedRoles": ["admin", "premium", "free"]
     },
     {
       "route": "/beta",
-      "allowedRoles": [
-        "anonymous",
-        "authenticated"
-      ]
+      "allowedRoles": ["anonymous", "authenticated"]
     }
   ],
   "responseOverrides": {

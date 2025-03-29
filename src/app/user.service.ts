@@ -1,10 +1,18 @@
 import { Injectable } from '@angular/core';
+import { UserRole } from './user-role.type';
+
+interface UserProfile {
+  identityProvider: string;
+  userId: string;
+  userDetails: string; // email address
+  userRoles: Array<UserRole>;
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserService {
-  private userProfile: any = null;
+  private userProfile: UserProfile | null = null;
 
   async fetchUserProfile() {
     const resp = await fetch('/.auth/me');
@@ -12,12 +20,12 @@ export class UserService {
     this.setUserProfile(data.clientPrincipal);
   }
 
-  hasRole(role: string): boolean {
+  hasRole(role: UserRole): boolean {
     const user = this.getUserProfile();
     if (!user) {
       return false;
     }
-    return user?.roles.includes(role);
+    return user?.userRoles.includes(role);
   }
 
   isAuthenticated(): boolean {
@@ -30,11 +38,11 @@ export class UserService {
     this.setUserProfile(null);
   }
 
-  private getUserProfile() {
+  private getUserProfile(): UserProfile | null {
     return this.userProfile;
   }
 
-  private setUserProfile(userProfile: any) {
+  private setUserProfile(userProfile: UserProfile | null) {
     this.userProfile = userProfile;
   }
 }

@@ -24,7 +24,7 @@ jobs:
         env:
           APPCONFIGCONNECTIONSTRING: ${{ secrets.APPCONFIGCONNECTIONSTRING }}
         run: |
-          sed -i "s/appConfigConnectionString: ''/appConfigConnectionString: '$APPCONFIGCONNECTIONSTRING'/" src/environments/environment.ts
+        sed -i "s|appConfigConnectionString: ''|appConfigConnectionString: '${APPCONFIGCONNECTIONSTRING//\//\\/}'|" src/environments/environment.ts
 
       - name: Build And Deploy
         id: builddeploy

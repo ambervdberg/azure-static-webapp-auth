@@ -4,8 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-admin-page3',
   imports: [],
   templateUrl: './admin-page3.component.html',
-  styleUrl: './admin-page3.component.css'
+  styleUrl: './admin-page3.component.css',
 })
-export class AdminPage3Component {
-
-}
+export class AdminPage3Component {}

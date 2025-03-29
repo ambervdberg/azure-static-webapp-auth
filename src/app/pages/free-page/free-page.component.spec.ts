@@ -8,9 +8,8 @@ describe('FreePageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FreePageComponent]
-    })
-    .compileComponents();
+      imports: [FreePageComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(FreePageComponent);
     component = fixture.componentInstance;

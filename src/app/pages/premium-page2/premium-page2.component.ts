@@ -4,8 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-premium-page2',
   imports: [],
   templateUrl: './premium-page2.component.html',
-  styleUrl: './premium-page2.component.css'
+  styleUrl: './premium-page2.component.css',
 })
-export class PremiumPage2Component {
-
-}
+export class PremiumPage2Component {}

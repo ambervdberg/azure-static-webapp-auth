@@ -8,9 +8,8 @@ describe('PremiumPage1Component', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PremiumPage1Component]
-    })
-    .compileComponents();
+      imports: [PremiumPage1Component],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(PremiumPage1Component);
     component = fixture.componentInstance;

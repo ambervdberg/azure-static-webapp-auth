@@ -4,8 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-beta-page',
   imports: [],
   templateUrl: './beta-page.component.html',
-  styleUrl: './beta-page.component.css'
+  styleUrl: './beta-page.component.css',
 })
-export class BetaPageComponent {
-
-}
+export class BetaPageComponent {}

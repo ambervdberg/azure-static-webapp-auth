@@ -8,9 +8,8 @@ describe('AdminPage2Component', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AdminPage2Component]
-    })
-    .compileComponents();
+      imports: [AdminPage2Component],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(AdminPage2Component);
     component = fixture.componentInstance;

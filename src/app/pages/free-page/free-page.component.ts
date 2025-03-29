@@ -4,8 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-free-page',
   imports: [],
   templateUrl: './free-page.component.html',
-  styleUrl: './free-page.component.css'
+  styleUrl: './free-page.component.css',
 })
-export class FreePageComponent {
-
-}
+export class FreePageComponent {}

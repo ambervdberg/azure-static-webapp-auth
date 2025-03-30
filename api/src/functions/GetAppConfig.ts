@@ -17,11 +17,14 @@ export async function GetAppConfig(
 ): Promise<HttpResponseInit> {
   context.log(`Http function processed request for url "${request.url}"`);
 
+  context.log('appConfigEndpoint', appConfigEndpoint);
   try {
     const appConfigClient = new AppConfigurationClient(
-      appConfigEndpoint,
+      'https://app-config-auth.azconfig.io',
       credential,
     );
+
+    console.log('AppConfig client created successfully.');
 
     // Fetch feature flags
     const betaFlagSetting = await appConfigClient.getConfigurationSetting({
@@ -45,7 +48,7 @@ export async function GetAppConfig(
         featureFlags,
       },
     };
-  } catch (err) {
+  } catch (err: any) {
     context.error(`Error fetching feature flags: ${err.message}`, err);
     return {
       status: 500,

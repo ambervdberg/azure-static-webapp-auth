@@ -1,0 +1,23 @@
+import {
+  ActivatedRouteSnapshot,
+  CanActivateFn,
+  Router,
+  RouterStateSnapshot,
+} from '@angular/router';
+import { inject } from '@angular/core';
+import { FeatureFlagService } from '../services/feature-flag.service';
+
+export const homeToBetaGuard: CanActivateFn = (
+  route: ActivatedRouteSnapshot,
+  state: RouterStateSnapshot,
+) => {
+  const featureFlagService = inject(FeatureFlagService);
+  const router = inject(Router);
+
+  if (featureFlagService.isBetaPageEnabled) {
+    router.navigate(['/beta']);
+    return false;
+  }
+
+  return true;
+};

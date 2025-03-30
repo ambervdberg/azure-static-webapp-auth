@@ -8,15 +8,22 @@ import { PremiumPage1Component } from './pages/premium-page1/premium-page1.compo
 import { PremiumPage2Component } from './pages/premium-page2/premium-page2.component';
 import { BetaPageComponent } from './pages/beta-page/beta-page.component';
 import { featureFlagGuard } from './guards/feature-flag.guard';
+import { homeToBetaGuard } from './guards/home-to-beta.guard';
 import { HomeComponent } from './home/home.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
-  { path: 'home', component: HomeComponent },
+  {
+    path: 'home',
+    component: HomeComponent,
+    canActivate: [homeToBetaGuard],
+  },
+  { path: 'admin', redirectTo: '/admin/page1' },
   { path: 'admin/page1', component: AdminPage1Component },
   { path: 'admin/page2', component: AdminPage2Component },
   { path: 'admin/page3', component: AdminPage3Component },
   { path: 'free', component: FreePageComponent },
+  { path: 'premium', redirectTo: '/premium/page1' },
   { path: 'premium/page1', component: PremiumPage1Component },
   { path: 'premium/page2', component: PremiumPage2Component },
   {

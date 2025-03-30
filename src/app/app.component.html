@@ -2,31 +2,28 @@
   <app-maintenance-banner></app-maintenance-banner>
 }
 <nav>
-  <a routerLink="/home">Home</a> |
-  @if (hasRole(["free", "admin", "premium"])) {
-    <a routerLink="/free">Free User Page</a> |
+  <a routerLink="/home">Home</a>
+  @if (hasRole(["free"])) {
+    <a routerLink="/free">Free User Page</a>
   }
-  @if (hasRole(["admin", "premium"])) {
-    <a routerLink="/premium/page1">Premium Page 1</a> |
-    <a routerLink="/premium/page2">Premium Page 2</a> |
+  @if (hasRole(["premium"])) {
+    <a routerLink="/premium/page1">Premium Page 1</a>
+    <a routerLink="/premium/page2">Premium Page 2</a>
   }
   @if (hasRole(["admin"])) {
-    <a routerLink="/admin/page1">Admin Page 1</a> |
-    <a routerLink="/admin/page2">Admin Page 2</a> |
-    <a routerLink="/admin/page3">Admin Page 3</a> |
+    <a routerLink="/admin/page1">Admin Page 1</a>
+    <a routerLink="/admin/page2">Admin Page 2</a>
+    <a routerLink="/admin/page3">Admin Page 3</a>
   }
-  @if (featureFlagService.isBetaPageEnabled) {
-    <a routerLink="/beta">Beta Page</a> |
-  }
-  @if (hasRole(["admin", "premium"])) {
-    <a routerLink="/premium">Premium Page</a> |
-  }
+  <div class="buttons">
+    @if (!authenticated) {
+      <button (click)="login()">Login</button>
+    } @else {
+      <button (click)="logout()">Logout</button>
+    }
+  </div>
 </nav>
-<div class="auth-buttons">
-  @if (!authenticated) {
-    <button (click)="login()">Login</button>
-  } @else {
-    <button (click)="logout()">Logout</button>
-  }
+
+<div class="main">
+  <router-outlet></router-outlet>
 </div>
-<router-outlet></router-outlet>

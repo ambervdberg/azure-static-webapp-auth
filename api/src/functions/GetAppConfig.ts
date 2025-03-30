@@ -5,11 +5,8 @@ import {
   InvocationContext,
 } from '@azure/functions';
 import { AppConfigurationClient } from '@azure/app-configuration';
-import { DefaultAzureCredential } from '@azure/identity';
 
-const credential = new DefaultAzureCredential();
-
-const appConfigEndpoint = process.env.APPCONFIG_ENDPOINT;
+const appConfigConnectionString = process.env.APPCONFIG_CONNECTION_STRING;
 
 export async function GetAppConfig(
   request: HttpRequest,
@@ -17,14 +14,11 @@ export async function GetAppConfig(
 ): Promise<HttpResponseInit> {
   context.log(`Http function processed request for url "${request.url}"`);
 
-  context.log('appConfigEndpoint', appConfigEndpoint);
+  context.log('appConfigConnectionString', appConfigConnectionString);
   try {
     const appConfigClient = new AppConfigurationClient(
-      'https://app-config-auth.azconfig.io',
-      credential,
+      appConfigConnectionString!,
     );
-
-    console.log('AppConfig client created successfully.');
 
     // Fetch feature flags
     const betaFlagSetting = await appConfigClient.getConfigurationSetting({

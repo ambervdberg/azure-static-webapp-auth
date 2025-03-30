@@ -1,0 +1,17 @@
+{
+  "$schema": "https://aka.ms/azure/static-web-apps-cli/schema",
+  "configurations": {
+    "dev": {
+      "appLocation": "./",
+      "outputLocation": "dist/azure-static-webapp-auth/browser",
+      "apiLocation": "./api",
+      "run": "ng serve --port 4200",
+      "appDevserverUrl": "http://localhost:4200",
+      "apiDevserverCommand": "npm start --prefix api",
+      "appBuildCommand": "npm run build",
+      "apiBuildCommand": "npm run build --prefix api",
+      "apiLanguage": "node",
+      "apiVersion": "16"
+    }
+  }
+}

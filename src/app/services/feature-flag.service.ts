@@ -27,7 +27,7 @@ export class FeatureFlagService {
   }
 
   private loadBetaFlag(): Promise<void> {
-    return this.fetchFeatureFlag('EnableFourthPage')
+    return this.fetchFeatureFlag('EnableBetaHomePage')
       .then((flag) => {
         this.isBetaPageEnabled = flag.enabled;
       })

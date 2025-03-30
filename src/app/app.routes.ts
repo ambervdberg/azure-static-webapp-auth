@@ -20,12 +20,24 @@ export const routes: Routes = [
     component: HomeComponent,
     canActivate: [homeToBetaGuard],
   },
-  { path: 'admin/page1', component: AdminPage1Component },
-  { path: 'admin/page2', component: AdminPage2Component },
-  { path: 'admin/page3', component: AdminPage3Component },
+  {
+    path: 'admin',
+    component: AdminPage1Component,
+    children: [
+      { path: 'page1', component: AdminPage1Component },
+      { path: 'page2', component: AdminPage2Component },
+      { path: 'page3', component: AdminPage3Component },
+    ],
+  },
   { path: 'free', component: FreePageComponent },
-  { path: 'premium/page1', component: PremiumPage1Component },
-  { path: 'premium/page2', component: PremiumPage2Component },
+  {
+    path: 'premium',
+    component: PremiumPage1Component,
+    children: [
+      { path: 'page1', component: PremiumPage1Component },
+      { path: 'page2', component: PremiumPage2Component },
+    ],
+  },
   {
     path: 'dashboard',
     component: DashboardComponent,

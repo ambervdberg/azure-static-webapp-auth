@@ -10,14 +10,18 @@
     },
     {
       "route": "/premium/*",
-      "allowedRoles": ["admin", "premium"]
+      "allowedRoles": ["premium"]
     },
     {
       "route": "/free",
-      "allowedRoles": ["admin", "premium", "free"]
+      "allowedRoles": ["free"]
     },
     {
       "route": "/beta",
+      "allowedRoles": []
+    },
+    {
+      "route": "/dashboard",
       "allowedRoles": ["anonymous", "authenticated"]
     }
   ],

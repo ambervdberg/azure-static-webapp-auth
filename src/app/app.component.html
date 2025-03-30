@@ -15,6 +15,9 @@
     <a routerLink="/admin/page2">Admin Page 2</a>
     <a routerLink="/admin/page3">Admin Page 3</a>
   }
+  @if (isAuthenticated()) {
+    <a routerLink="/dashboard">Profile</a>
+  }
   <div class="buttons">
     @if (!authenticated) {
       <button (click)="login()">Login</button>

@@ -9,7 +9,9 @@ import { PremiumPage2Component } from './pages/premium-page2/premium-page2.compo
 import { BetaPageComponent } from './pages/beta-page/beta-page.component';
 import { featureFlagGuard } from './guards/feature-flag.guard';
 import { homeToBetaGuard } from './guards/home-to-beta.guard';
+import { authGuard } from './guards/auth.guard';
 import { HomeComponent } from './home/home.component';
+import { DashboardComponent } from './pages/dashboard/dashboard.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -26,6 +28,11 @@ export const routes: Routes = [
   { path: 'premium', redirectTo: '/premium/page1' },
   { path: 'premium/page1', component: PremiumPage1Component },
   { path: 'premium/page2', component: PremiumPage2Component },
+  {
+    path: 'dashboard',
+    component: DashboardComponent,
+    canActivate: [authGuard],
+  },
   {
     path: 'beta',
     component: BetaPageComponent,

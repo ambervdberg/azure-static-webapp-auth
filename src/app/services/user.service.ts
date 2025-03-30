@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { UserRole } from '../user-role.type';
+import { UserRole } from '../types/user-role.type';
 
 interface UserProfile {
   identityProvider: string;

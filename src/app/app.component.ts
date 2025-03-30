@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { UserService } from './services/user.service';
-import { UserRole } from './user-role.type';
+import { UserRole } from './types/user-role.type';
 import { FeatureFlagService } from './services/feature-flag.service';
 import { MaintenanceBannerComponent } from './maintenance-banner/maintenance-banner.component';
 

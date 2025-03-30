@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
 
-interface Flags {
-  enableBetaHomePage: boolean;
-  showMaintenanceBanner: boolean;
+interface ApiConfig {
+  featureFlags: {
+    enableBetaHomePage: boolean;
+    showMaintenanceBanner: boolean;
+  };
 }
 
 const ERROR_FETCHING_FLAGS = 'Error fetching feature flags:';
@@ -15,9 +17,10 @@ export class FeatureFlagService {
   async loadFlags() {
     return fetch('/api/GetAppConfig')
       .then((response) => response.json())
-      .then((flags: Flags) => {
-        this.isBetaPageEnabled = flags.enableBetaHomePage;
-        this.showMaintenanceBanner = flags.showMaintenanceBanner;
+      .then((result: ApiConfig) => {
+        console.log('Feature flags:', result);
+        this.isBetaPageEnabled = result.featureFlags.enableBetaHomePage;
+        this.showMaintenanceBanner = result.featureFlags.showMaintenanceBanner;
       })
       .catch((error) => {
         console.error(ERROR_FETCHING_FLAGS, error);

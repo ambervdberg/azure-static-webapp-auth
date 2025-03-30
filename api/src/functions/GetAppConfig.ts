@@ -4,6 +4,12 @@ import {
   HttpResponseInit,
   InvocationContext,
 } from '@azure/functions';
+import { AppConfigurationClient } from '@azure/app-configuration';
+import { DefaultAzureCredential } from '@azure/identity';
+
+const credential = new DefaultAzureCredential();
+
+const appConfigEndpoint = process.env.APPCONFIG_ENDPOINT;
 
 export async function GetAppConfig(
   request: HttpRequest,
@@ -11,9 +17,41 @@ export async function GetAppConfig(
 ): Promise<HttpResponseInit> {
   context.log(`Http function processed request for url "${request.url}"`);
 
-  const name = request.query.get('name') || (await request.text()) || 'world';
+  try {
+    const appConfigClient = new AppConfigurationClient(
+      appConfigEndpoint,
+      credential,
+    );
 
-  return { body: `Hello, ${name}!` };
+    // Fetch feature flags
+    const betaFlagSetting = await appConfigClient.getConfigurationSetting({
+      key: '.appconfig.featureflag/EnableBetaHomePage',
+    });
+
+    const maintenanceFlagSetting =
+      await appConfigClient.getConfigurationSetting({
+        key: '.appconfig.featureflag/ShowMaintenanceBanner',
+      });
+
+    const featureFlags = {
+      enableBetaHomePage: JSON.parse(betaFlagSetting.value ?? '{}').enabled,
+      showMaintenanceBanner: JSON.parse(maintenanceFlagSetting.value ?? '{}')
+        .enabled,
+    };
+
+    return {
+      status: 200,
+      jsonBody: {
+        featureFlags,
+      },
+    };
+  } catch (err) {
+    context.error(`Error fetching feature flags: ${err.message}`, err);
+    return {
+      status: 500,
+      body: 'An error occurred while processing the request.',
+    };
+  }
 }
 
 app.http('GetAppConfig', {

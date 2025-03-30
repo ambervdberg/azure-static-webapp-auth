@@ -1,3 +1,1 @@
-export const environment = {
-  appConfigConnectionString: '',
-};
+export const environment = {};

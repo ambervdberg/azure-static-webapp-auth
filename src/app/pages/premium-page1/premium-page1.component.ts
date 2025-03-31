@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-premium-page1',
   imports: [],
-  templateUrl: './premium-page1.component.html',
-  styleUrl: './premium-page1.component.css',
+
+  template: '<h1>Premium Page 1</h1>',
 })
 export class PremiumPage1Component {}

@@ -3,7 +3,6 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-admin-page3',
   imports: [],
-  templateUrl: './admin-page3.component.html',
-  styleUrl: './admin-page3.component.css',
+  template: '<h1>Admin Page 3</h1>',
 })
 export class AdminPage3Component {}

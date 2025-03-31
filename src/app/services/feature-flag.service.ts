@@ -18,7 +18,6 @@ export class FeatureFlagService {
     return fetch('/api/GetAppConfig')
       .then((response) => response.json())
       .then((result: ApiConfig) => {
-        console.log('Feature flags:', result);
         this.isBetaPageEnabled = result.featureFlags.enableBetaHomePage;
         this.showMaintenanceBanner = result.featureFlags.showMaintenanceBanner;
       })

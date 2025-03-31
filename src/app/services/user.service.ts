@@ -1,12 +1,6 @@
 import { Injectable } from '@angular/core';
 import { UserRole } from '../types/user-role.type';
-
-interface UserProfile {
-  identityProvider: string;
-  userId: string;
-  userDetails: string; // email address
-  userRoles: Array<UserRole>;
-}
+import { UserProfile } from './user-profile.interface';
 
 @Injectable({
   providedIn: 'root',

@@ -22,8 +22,8 @@ export const routes: Routes = [
   },
   {
     path: 'admin',
-    component: AdminPage1Component,
     children: [
+      { path: '', redirectTo: 'page1', pathMatch: 'full' },
       { path: 'page1', component: AdminPage1Component },
       { path: 'page2', component: AdminPage2Component },
       { path: 'page3', component: AdminPage3Component },
@@ -32,8 +32,8 @@ export const routes: Routes = [
   { path: 'free', component: FreePageComponent },
   {
     path: 'premium',
-    component: PremiumPage1Component,
     children: [
+      { path: '', redirectTo: 'page1', pathMatch: 'full' },
       { path: 'page1', component: PremiumPage1Component },
       { path: 'page2', component: PremiumPage2Component },
     ],

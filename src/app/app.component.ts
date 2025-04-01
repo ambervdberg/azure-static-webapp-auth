@@ -1,4 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  computed,
+} from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { UserService } from './services/user.service';
 import { UserRole } from './types/user-role.type';
@@ -10,9 +15,15 @@ import { MaintenanceBannerComponent } from './maintenance-banner/maintenance-ban
   imports: [RouterLink, RouterOutlet, MaintenanceBannerComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent implements OnInit {
   title = 'azure-static-webapp-auth';
+
+  readonly authenticated = computed(() => this.isAuthenticated());
+  readonly hasAdminRole = computed(() => this.hasRole('admin'));
+  readonly hasFreeRole = computed(() => this.hasRole('free'));
+  readonly hasPremiumRole = computed(() => this.hasRole('premium'));
 
   constructor(
     private readonly userService: UserService,
@@ -33,7 +44,7 @@ export class AppComponent implements OnInit {
     this.userService?.logout();
   }
 
-  hasRole(role: UserRole | UserRole[]): boolean {
+  private hasRole(role: UserRole | UserRole[]): boolean {
     return Array.isArray(role)
       ? role.some((r) => this.userService?.hasRole(r))
       : (this.userService?.hasRole(role) ?? false);
@@ -41,9 +52,5 @@ export class AppComponent implements OnInit {
 
   isAuthenticated(): boolean {
     return this.userService?.isAuthenticated() ?? false;
-  }
-
-  get authenticated(): boolean {
-    return this.isAuthenticated();
   }
 }

@@ -3,14 +3,14 @@
 }
 <nav>
   <a routerLink="/home">Home</a>
-  @if (hasRole(["free"])) {
+  @if (hasFreeRole()) {
     <a routerLink="/free">Free User Page</a>
   }
-  @if (hasRole(["premium"])) {
+  @if (hasPremiumRole()) {
     <a routerLink="/premium/page1">Premium Page 1</a>
     <a routerLink="/premium/page2">Premium Page 2</a>
   }
-  @if (hasRole(["admin"])) {
+  @if (hasAdminRole()) {
     <a routerLink="/admin/page1">Admin Page 1</a>
     <a routerLink="/admin/page2">Admin Page 2</a>
     <a routerLink="/admin/page3">Admin Page 3</a>

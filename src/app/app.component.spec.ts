@@ -136,7 +136,7 @@ describe('AppComponent', () => {
     mockUserService.hasRole.and.returnValue(true);
 
     // Act
-    const result = app.hasRole('admin');
+    const result = app['hasRole']('admin');
 
     // Assert
     expect(result).toBeTrue();
@@ -150,7 +150,7 @@ describe('AppComponent', () => {
     mockUserService.hasRole.and.callFake((role) => role === 'admin');
 
     // Act
-    const result = app.hasRole(['admin', 'free']);
+    const result = app['hasRole'](['admin', 'free']);
 
     // Assert
     expect(result).toBeTrue();
@@ -164,7 +164,7 @@ describe('AppComponent', () => {
     mockUserService.hasRole.and.returnValue(false);
 
     // Act
-    const result = app.hasRole(['admin', 'free']);
+    const result = app['hasRole'](['admin', 'free']);
 
     // Assert
     expect(result).toBeFalse();

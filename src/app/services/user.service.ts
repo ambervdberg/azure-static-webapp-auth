@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, computed, signal } from '@angular/core';
 import { UserRole } from '../types/user-role.type';
 import { UserProfile } from './user-profile.interface';
 import { NavigationService } from './navigation.service';
@@ -7,7 +7,9 @@ import { NavigationService } from './navigation.service';
   providedIn: 'root',
 })
 export class UserService {
-  private userProfile: UserProfile | null = null;
+  private readonly userProfileSignal = signal<UserProfile | null>(null);
+
+  readonly isAuthenticated = computed(() => !!this.userProfileSignal());
 
   constructor(private readonly navigationService: NavigationService) {}
 
@@ -18,16 +20,11 @@ export class UserService {
   }
 
   hasRole(role: UserRole): boolean {
-    const user = this.getUserProfile();
+    const user = this.userProfileSignal();
     if (!user) {
       return false;
     }
     return user?.userRoles.includes(role);
-  }
-
-  isAuthenticated(): boolean {
-    const user = this.getUserProfile();
-    return !!user;
   }
 
   logout() {
@@ -41,11 +38,11 @@ export class UserService {
     );
   }
 
-  private getUserProfile(): UserProfile | null {
-    return this.userProfile;
+  getUserProfile(): UserProfile | null {
+    return this.userProfileSignal();
   }
 
   private setUserProfile(userProfile: UserProfile | null) {
-    this.userProfile = userProfile;
+    this.userProfileSignal.set(userProfile);
   }
 }

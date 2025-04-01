@@ -7,7 +7,6 @@ describe('MaintenanceBannerComponent', () => {
   let fixture: ComponentFixture<MaintenanceBannerComponent>;
 
   beforeEach(async () => {
-    // Arrange
     await TestBed.configureTestingModule({
       imports: [MaintenanceBannerComponent],
     }).compileComponents();
@@ -18,7 +17,6 @@ describe('MaintenanceBannerComponent', () => {
   });
 
   it('should create', () => {
-    // Assert
     expect(component).toBeTruthy();
   });
 

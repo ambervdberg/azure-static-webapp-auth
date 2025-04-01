@@ -14,7 +14,6 @@ describe('authGuard', () => {
   let mockState: RouterStateSnapshot;
 
   beforeEach(() => {
-    // Arrange
     mockRouter = jasmine.createSpyObj('Router', ['navigate']);
     mockUserService = jasmine.createSpyObj('UserService', ['isAuthenticated']);
     mockRoute = {} as ActivatedRouteSnapshot;

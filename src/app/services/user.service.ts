@@ -1,12 +1,15 @@
 import { Injectable } from '@angular/core';
 import { UserRole } from '../types/user-role.type';
 import { UserProfile } from './user-profile.interface';
+import { NavigationService } from './navigation.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserService {
   private userProfile: UserProfile | null = null;
+
+  constructor(private readonly navigationService: NavigationService) {}
 
   async fetchUserProfile() {
     const resp = await fetch('/.auth/me');
@@ -28,12 +31,14 @@ export class UserService {
   }
 
   logout() {
-    window.location.href = '/.auth/logout';
+    this.navigationService.navigateToUrl('/.auth/logout');
     this.setUserProfile(null);
   }
 
   login() {
-    window.location.href = '/.auth/login/aad?post_login_redirect_uri=/';
+    this.navigationService.navigateToUrl(
+      '/.auth/login/aad?post_login_redirect_uri=/',
+    );
   }
 
   private getUserProfile(): UserProfile | null {

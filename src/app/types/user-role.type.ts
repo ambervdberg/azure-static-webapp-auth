@@ -1,6 +1,6 @@
 export type UserRole =
-  | 'admin'
-  | 'anonymous'
-  | 'authenticated'
-  | 'free'
-  | 'premium';
+	| "admin"
+	| "anonymous"
+	| "authenticated"
+	| "free"
+	| "premium";

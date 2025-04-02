@@ -1,13 +1,13 @@
-import { DOCUMENT } from '@angular/common';
-import { Injectable, inject } from '@angular/core';
+import { DOCUMENT } from "@angular/common";
+import { Injectable, inject } from "@angular/core";
 
 @Injectable({
-  providedIn: 'root',
+	providedIn: "root",
 })
 export class NavigationService {
-  private readonly document = inject(DOCUMENT);
+	private readonly document = inject(DOCUMENT);
 
-  navigateToUrl(url: string): void {
-    this.document.location.href = url;
-  }
+	navigateToUrl(url: string): void {
+		this.document.location.href = url;
+	}
 }

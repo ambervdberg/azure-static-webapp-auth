@@ -1,57 +1,57 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 import {
-  ActivatedRouteSnapshot,
-  Router,
-  RouterStateSnapshot,
-} from '@angular/router';
-import { authGuard } from './auth.guard';
-import { UserService } from '../services/user.service';
+	type ActivatedRouteSnapshot,
+	Router,
+	type RouterStateSnapshot,
+} from "@angular/router";
+import { UserService } from "../services/user.service";
+import { authGuard } from "./auth.guard";
 
-describe('authGuard', () => {
-  let mockRouter: jasmine.SpyObj<Router>;
-  let mockUserService: jasmine.SpyObj<UserService>;
-  let mockRoute: ActivatedRouteSnapshot;
-  let mockState: RouterStateSnapshot;
+describe("authGuard", () => {
+	let mockRouter: jasmine.SpyObj<Router>;
+	let mockUserService: jasmine.SpyObj<UserService>;
+	let mockRoute: ActivatedRouteSnapshot;
+	let mockState: RouterStateSnapshot;
 
-  beforeEach(() => {
-    mockRouter = jasmine.createSpyObj('Router', ['navigate']);
-    mockUserService = jasmine.createSpyObj('UserService', ['isAuthenticated']);
-    mockRoute = {} as ActivatedRouteSnapshot;
-    mockState = { url: '/dashboard' } as RouterStateSnapshot;
+	beforeEach(() => {
+		mockRouter = jasmine.createSpyObj("Router", ["navigate"]);
+		mockUserService = jasmine.createSpyObj("UserService", ["isAuthenticated"]);
+		mockRoute = {} as ActivatedRouteSnapshot;
+		mockState = { url: "/dashboard" } as RouterStateSnapshot;
 
-    TestBed.configureTestingModule({
-      providers: [
-        { provide: Router, useValue: mockRouter },
-        { provide: UserService, useValue: mockUserService },
-      ],
-    });
-  });
+		TestBed.configureTestingModule({
+			providers: [
+				{ provide: Router, useValue: mockRouter },
+				{ provide: UserService, useValue: mockUserService },
+			],
+		});
+	});
 
-  it('should allow activation when user is authenticated', () => {
-    // Arrange
-    mockUserService.isAuthenticated.and.returnValue(true);
+	it("should allow activation when user is authenticated", () => {
+		// Arrange
+		mockUserService.isAuthenticated.and.returnValue(true);
 
-    // Act
-    const result = TestBed.runInInjectionContext(() =>
-      authGuard(mockRoute, mockState),
-    );
+		// Act
+		const result = TestBed.runInInjectionContext(() =>
+			authGuard(mockRoute, mockState),
+		);
 
-    // Assert
-    expect(result).toBe(true);
-    expect(mockRouter.navigate).not.toHaveBeenCalled();
-  });
+		// Assert
+		expect(result).toBe(true);
+		expect(mockRouter.navigate).not.toHaveBeenCalled();
+	});
 
-  it('should redirect to home and prevent activation when user is not authenticated', () => {
-    // Arrange
-    mockUserService.isAuthenticated.and.returnValue(false);
+	it("should redirect to home and prevent activation when user is not authenticated", () => {
+		// Arrange
+		mockUserService.isAuthenticated.and.returnValue(false);
 
-    // Act
-    const result = TestBed.runInInjectionContext(() =>
-      authGuard(mockRoute, mockState),
-    );
+		// Act
+		const result = TestBed.runInInjectionContext(() =>
+			authGuard(mockRoute, mockState),
+		);
 
-    // Assert
-    expect(result).toBe(false);
-    expect(mockRouter.navigate).toHaveBeenCalledWith(['/home']);
-  });
+		// Assert
+		expect(result).toBe(false);
+		expect(mockRouter.navigate).toHaveBeenCalledWith(["/home"]);
+	});
 });

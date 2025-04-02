@@ -1,22 +1,22 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { type ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { AdminPage1Component } from './admin-page1.component';
+import { AdminPage1Component } from "./admin-page1.component";
 
-describe('AdminPage1Component', () => {
-  let component: AdminPage1Component;
-  let fixture: ComponentFixture<AdminPage1Component>;
+describe("AdminPage1Component", () => {
+	let component: AdminPage1Component;
+	let fixture: ComponentFixture<AdminPage1Component>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [AdminPage1Component],
-    }).compileComponents();
+	beforeEach(async () => {
+		await TestBed.configureTestingModule({
+			imports: [AdminPage1Component],
+		}).compileComponents();
 
-    fixture = TestBed.createComponent(AdminPage1Component);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+		fixture = TestBed.createComponent(AdminPage1Component);
+		component = fixture.componentInstance;
+		fixture.detectChanges();
+	});
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+	it("should create", () => {
+		expect(component).toBeTruthy();
+	});
 });

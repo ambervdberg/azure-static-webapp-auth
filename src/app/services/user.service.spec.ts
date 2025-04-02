@@ -97,6 +97,12 @@ describe("UserService", () => {
 	});
 
 	describe("loadCurrentUserProfile", () => {
+		let abortSignal: AbortSignal;
+
+		beforeEach(() => {
+			abortSignal = new AbortController().signal;
+		});
+
 		it("should fetch and set the user profile", async () => {
 			// Arrange
 			const mockResponse = {
@@ -113,10 +119,13 @@ describe("UserService", () => {
 			} as Response);
 
 			// Act
-			await service.loadCurrentUserProfile();
+			await service.loadCurrentUserProfile(abortSignal);
 
 			// Assert
-			expect(fetchSpy).toHaveBeenCalledWith("/.auth/me", { cache: "no-cache", signal: null });
+			expect(fetchSpy).toHaveBeenCalledWith("/.auth/me", {
+				cache: "no-cache",
+				signal: abortSignal,
+			});
 			expect(service.userProfile()).toEqual(mockResponse.clientPrincipal);
 			expect(service.error()).toBeNull();
 		});
@@ -129,13 +138,16 @@ describe("UserService", () => {
 			// Act
 			let caughtError: Error | null = null;
 			try {
-				await service.loadCurrentUserProfile();
+				await service.loadCurrentUserProfile(abortSignal);
 			} catch (error) {
 				caughtError = error as Error;
 			}
 
 			// Assert
-			expect(fetchSpy).toHaveBeenCalledWith("/.auth/me", { cache: "no-cache", signal: null });
+			expect(fetchSpy).toHaveBeenCalledWith("/.auth/me", {
+				cache: "no-cache",
+				signal: abortSignal,
+			});
 			expect(service.error()).toBe("Network error");
 			expect(caughtError).toBe(mockError);
 		});
@@ -151,13 +163,16 @@ describe("UserService", () => {
 			// Act
 			let caughtError: Error | null = null;
 			try {
-				await service.loadCurrentUserProfile();
+				await service.loadCurrentUserProfile(abortSignal);
 			} catch (error) {
 				caughtError = error as Error;
 			}
 
 			// Assert
-			expect(fetchSpy).toHaveBeenCalledWith("/.auth/me", { cache: "no-cache", signal: null });
+			expect(fetchSpy).toHaveBeenCalledWith("/.auth/me", {
+				cache: "no-cache",
+				signal: abortSignal,
+			});
 			expect(service.error()).toBe("HTTP error: 401");
 			expect(caughtError).toBeDefined();
 		});

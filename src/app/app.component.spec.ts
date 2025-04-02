@@ -1,9 +1,4 @@
-import {
-	Component,
-	type Signal,
-	type WritableSignal,
-	signal,
-} from "@angular/core";
+import { Component, type WritableSignal, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { By } from "@angular/platform-browser";
 import { provideRouter } from "@angular/router";
@@ -34,7 +29,13 @@ describe("AppComponent", () => {
 		// Create service mocks with signals
 		mockUserService = jasmine.createSpyObj(
 			"UserService",
-			 ["loadCurrentUserProfile", "login", "logout", "hasRole", "getUserProfile"],
+			[
+				"loadCurrentUserProfile",
+				"login",
+				"logout",
+				"hasRole",
+				"getUserProfile",
+			],
 			{
 				isAuthenticated: isAuthenticatedSignal,
 				error: errorSignal,
@@ -228,10 +229,10 @@ describe("AppComponent", () => {
 		// Arrange
 		const fixture = TestBed.createComponent(AppComponent);
 		const app = fixture.componentInstance;
-		
+
 		// Creating a mock resource with error
-		Object.defineProperty(app.userProfileResource, 'error', {
-			get: () => () => "Authentication failed"
+		Object.defineProperty(app.userProfileResource, "error", {
+			get: () => () => "Authentication failed",
 		});
 
 		// Act
@@ -242,8 +243,10 @@ describe("AppComponent", () => {
 			By.css('app-banner[type="error"]'),
 		);
 		expect(errorBanner).toBeTruthy();
-				
-		expect(errorBanner.nativeElement.textContent).toContain("Authentication failed");
+
+		expect(errorBanner.nativeElement.textContent).toContain(
+			"Authentication failed",
+		);
 	});
 
 	it("should not show error banner when there is no error", () => {

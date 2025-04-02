@@ -8,7 +8,7 @@
 	"files": {
 		"ignoreUnknown": false,
 		"ignore": [],
-		"include": ["src/**/*.{ts,html,css}", "api/**/*.{ts,js,json}"]
+		"include": ["src", "api"]
 	},
 	"formatter": {
 		"enabled": true,

@@ -28,3 +28,16 @@ html,body {
 @keyframes l13 {
   100% {background-size: 100% 100%}
 }
+
+.banner {
+  width: 100%;
+  padding: 12px 0;
+  background-color: #2b7dc0;
+  text-align: center;
+}
+
+.banner-text {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+}

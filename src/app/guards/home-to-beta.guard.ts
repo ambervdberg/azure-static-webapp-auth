@@ -8,8 +8,8 @@ import { inject } from '@angular/core';
 import { FeatureFlagService } from '../services/feature-flag.service';
 
 export const homeToBetaGuard: CanActivateFn = (
-  route: ActivatedRouteSnapshot,
-  state: RouterStateSnapshot,
+  _route: ActivatedRouteSnapshot,
+  _state: RouterStateSnapshot,
 ) => {
   const featureFlagService = inject(FeatureFlagService);
   const router = inject(Router);

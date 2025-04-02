@@ -1,0 +1,27 @@
+.banner {
+  width: 100%;
+  padding: 12px 0;
+  text-align: center;
+}
+
+.banner-text {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.maintenance {
+  background-color: #c0392b;
+}
+
+.error {
+  background-color: #e74c3c;
+}
+
+.warning {
+  background-color: #f39c12;
+}
+
+.info {
+  background-color: #2b7dc0;
+}

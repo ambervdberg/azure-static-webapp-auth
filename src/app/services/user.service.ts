@@ -1,4 +1,4 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { UserRole } from '../types/user-role.type';
 import { UserProfile } from './user-profile.interface';
 import { NavigationService } from './navigation.service';
@@ -7,24 +7,49 @@ import { NavigationService } from './navigation.service';
   providedIn: 'root',
 })
 export class UserService {
-  private readonly userProfileSignal = signal<UserProfile | null>(null);
+  private readonly navigationService = inject(NavigationService);
 
+  private readonly userProfileSignal = signal<UserProfile | null>(null);
+  private readonly loadingSignal = signal<boolean>(false);
+  private readonly errorSignal = signal<string | null>(null);
+
+  readonly userProfile = this.userProfileSignal.asReadonly();
+  readonly loading = this.loadingSignal.asReadonly();
+  readonly error = this.errorSignal.asReadonly();
   readonly isAuthenticated = computed(() => !!this.userProfileSignal());
 
-  constructor(private readonly navigationService: NavigationService) {}
+  async loadCurrentUserProfile(abortSignal: AbortSignal | null = null) {
+    try {
+      this.loadingSignal.set(true);
+      this.errorSignal.set(null);
 
-  async fetchUserProfile() {
-    const resp = await fetch('/.auth/me');
-    const data = await resp.json();
-    this.setUserProfile(data.clientPrincipal);
+      const resp = await fetch('/.auth/me', {
+        cache: 'no-cache',
+        signal: abortSignal,
+      });
+
+      if (!resp.ok) {
+        throw new Error(`HTTP error: ${resp.status}`);
+      }
+
+      const data = await resp.json();
+      this.setUserProfile(data.clientPrincipal);
+    } catch (error) {
+      this.errorSignal.set(
+        error instanceof Error ? error.message : 'Unknown error occurred',
+      );
+      throw error;
+    } finally {
+      this.loadingSignal.set(false);
+    }
   }
 
   hasRole(role: UserRole): boolean {
     const user = this.userProfileSignal();
-    if (!user) {
+    if (!user?.userRoles) {
       return false;
     }
-    return user?.userRoles.includes(role);
+    return user.userRoles.includes(role);
   }
 
   logout() {

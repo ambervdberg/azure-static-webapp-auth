@@ -1,6 +1,21 @@
-@if (featureFlagService.showMaintenanceBanner) {
-  <app-maintenance-banner></app-maintenance-banner>
+@if (featureFlagService.showMaintenanceBannerState()) {
+  <app-banner
+    type="maintenance"
+    message="Maintenance Alert: The site is under maintenance."
+  ></app-banner>
 }
+
+@if (userProfileResource.error()) {
+  <app-banner
+    type="error"
+    [message]="'Authentication error: ' + userProfileResource.error()"
+  ></app-banner>
+}
+
+@if (userProfileResource.isLoading()) {
+  <div class="loading-indicator">Loading user profile...</div>
+}
+
 <nav>
   <a routerLink="/home">Home</a>
   @if (hasFreeRole()) {
@@ -15,14 +30,20 @@
     <a routerLink="/admin/page2">Admin Page 2</a>
     <a routerLink="/admin/page3">Admin Page 3</a>
   }
-  @if (isAuthenticated()) {
+  @if (userService.isAuthenticated()) {
     <a routerLink="/dashboard">Profile</a>
   }
   <div class="buttons">
-    @if (!authenticated) {
+    @if (!userService.isAuthenticated()) {
       <button (click)="login()">Login</button>
     } @else {
       <button (click)="logout()">Logout</button>
+      <button
+        (click)="loadProfile()"
+        [disabled]="userProfileResource.isLoading()"
+      >
+        Refresh Profile
+      </button>
     }
   </div>
 </nav>

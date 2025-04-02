@@ -1,31 +1,27 @@
 import { TestBed } from '@angular/core/testing';
 import { NavigationService } from './navigation.service';
+import { DOCUMENT } from '@angular/common';
 
 describe('NavigationService', () => {
   let service: NavigationService;
-  let originalLocation: Location;
+  let documentMock: any;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    documentMock = {
+      location: {
+        href: '',
+      },
+    };
+
+    TestBed.configureTestingModule({
+      providers: [{ provide: DOCUMENT, useValue: documentMock }],
+    });
+
     service = TestBed.inject(NavigationService);
-    originalLocation = window.location;
-
-    Object.defineProperty(window, 'location', {
-      configurable: true,
-      value: { href: '' },
-    });
-  });
-
-  afterEach(() => {
-    // Restore original window.location
-    Object.defineProperty(window, 'location', {
-      configurable: true,
-      value: originalLocation,
-    });
   });
 
   it('should navigate to the specified URL', () => {
     service.navigateToUrl('/test-url');
-    expect(window.location.href).toBe('/test-url');
+    expect(documentMock.location.href).toBe('/test-url');
   });
 });

@@ -4,13 +4,8 @@ import { UserService } from './services/user.service';
 import { FeatureFlagService } from './services/feature-flag.service';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
-import { Component } from '@angular/core';
-
-@Component({
-  selector: 'app-maintenance-banner',
-  template: '<div class="test-maintenance-banner"></div>',
-})
-class MockMaintenanceBannerComponent {}
+import { Component, Signal, signal } from '@angular/core';
+import { BannerComponent } from './banner/banner.component';
 
 @Component({
   selector: 'router-outlet',
@@ -21,28 +16,36 @@ class RouterOutletStubComponent {}
 describe('AppComponent', () => {
   let mockUserService: jasmine.SpyObj<UserService>;
   let mockFeatureFlagService: jasmine.SpyObj<FeatureFlagService>;
+  let isAuthenticatedSignal: Signal<boolean>;
+  let errorSignal: Signal<string | null>;
+  let showMaintenanceBannerSignal: Signal<boolean>;
 
   beforeEach(async () => {
-    mockUserService = jasmine.createSpyObj('UserService', [
-      'fetchUserProfile',
-      'login',
-      'logout',
-      'hasRole',
-      'isAuthenticated',
-    ]);
+    // Create signal mocks
+    isAuthenticatedSignal = signal(false);
+    errorSignal = signal<string | null>(null);
+    showMaintenanceBannerSignal = signal(false);
+
+    // Create service mocks with signals
+    mockUserService = jasmine.createSpyObj(
+      'UserService',
+      ['fetchUserProfile', 'login', 'logout', 'hasRole'],
+      {
+        isAuthenticated: isAuthenticatedSignal,
+        error: errorSignal,
+      },
+    );
+
     mockFeatureFlagService = jasmine.createSpyObj('FeatureFlagService', [], {
       isBetaPageEnabled: false,
       showMaintenanceBanner: false,
+      showMaintenanceBannerState: showMaintenanceBannerSignal,
     });
 
-    mockUserService.fetchUserProfile.and.returnValue(Promise.resolve());
+    mockUserService.loadCurrentUserProfile.and.returnValue(Promise.resolve());
 
     await TestBed.configureTestingModule({
-      imports: [
-        AppComponent,
-        MockMaintenanceBannerComponent,
-        RouterOutletStubComponent,
-      ],
+      imports: [AppComponent, BannerComponent, RouterOutletStubComponent],
       providers: [
         { provide: UserService, useValue: mockUserService },
         { provide: FeatureFlagService, useValue: mockFeatureFlagService },
@@ -52,16 +55,20 @@ describe('AppComponent', () => {
   });
 
   it('should create the app', () => {
+    // Arrange
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
 
+    // Assert
     expect(app).toBeTruthy();
   });
 
   it(`should have the 'azure-static-webapp-auth' title`, () => {
+    // Arrange
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
 
+    // Assert
     expect(app.title).toEqual('azure-static-webapp-auth');
   });
 
@@ -77,7 +84,7 @@ describe('AppComponent', () => {
     expect(compiled.querySelector('nav')).toBeTruthy();
   });
 
-  it('should fetch user profile on init', () => {
+  it('should fetch user profile on initialization', () => {
     // Arrange
     const fixture = TestBed.createComponent(AppComponent);
 
@@ -85,27 +92,10 @@ describe('AppComponent', () => {
     fixture.detectChanges();
 
     // Assert
-    expect(mockUserService.fetchUserProfile).toHaveBeenCalled();
+    expect(mockUserService.loadCurrentUserProfile).toHaveBeenCalled();
   });
 
-  it('should handle error when fetching user profile fails', async () => {
-    // Arrange
-    mockUserService.fetchUserProfile.and.rejectWith(new Error());
-    const consoleSpy = spyOn(console, 'error');
-    const fixture = TestBed.createComponent(AppComponent);
-
-    // Act
-    fixture.detectChanges();
-    await fixture.whenStable();
-
-    // Assert
-    expect(consoleSpy).toHaveBeenCalledWith(
-      'Error fetching user profile:',
-      jasmine.any(Error),
-    );
-  });
-
-  it('should call UserService login method without triggering page reload', () => {
+  it('should call UserService login method', () => {
     // Arrange
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
@@ -117,7 +107,7 @@ describe('AppComponent', () => {
     expect(mockUserService.login).toHaveBeenCalled();
   });
 
-  it('should call UserService logout method without triggering page reload', () => {
+  it('should call UserService logout method', () => {
     // Arrange
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
@@ -136,7 +126,7 @@ describe('AppComponent', () => {
     mockUserService.hasRole.and.returnValue(true);
 
     // Act
-    const result = app['hasRole']('admin');
+    const result = app.hasRole('admin');
 
     // Assert
     expect(result).toBeTrue();
@@ -150,7 +140,7 @@ describe('AppComponent', () => {
     mockUserService.hasRole.and.callFake((role) => role === 'admin');
 
     // Act
-    const result = app['hasRole'](['admin', 'free']);
+    const result = app.hasRole(['admin', 'free']);
 
     // Assert
     expect(result).toBeTrue();
@@ -164,59 +154,15 @@ describe('AppComponent', () => {
     mockUserService.hasRole.and.returnValue(false);
 
     // Act
-    const result = app['hasRole'](['admin', 'free']);
+    const result = app.hasRole(['admin', 'free']);
 
     // Assert
     expect(result).toBeFalse();
-  });
-
-  it('should check isAuthenticated', () => {
-    // Arrange
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    mockUserService.isAuthenticated.and.returnValue(true);
-
-    // Act
-    const result = app.isAuthenticated();
-
-    // Assert
-    expect(result).toBeTrue();
-    expect(mockUserService.isAuthenticated).toHaveBeenCalled();
-  });
-
-  it('should handle null service in isAuthenticated', () => {
-    // Arrange
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    mockUserService.isAuthenticated.and.returnValue(
-      undefined as unknown as boolean,
-    );
-
-    // Act
-    const result = app.isAuthenticated();
-
-    // Assert
-    expect(result).toBeFalse();
-  });
-
-  it('authenticated getter should return isAuthenticated result', () => {
-    // Arrange
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    spyOn(app, 'isAuthenticated').and.returnValue(true);
-
-    // Act
-    const result = app.authenticated;
-
-    // Assert
-    expect(result).toBeTrue();
-    expect(app.isAuthenticated).toHaveBeenCalled();
   });
 
   it('should display login button when user is not authenticated', () => {
     // Arrange
     const fixture = TestBed.createComponent(AppComponent);
-    mockUserService.isAuthenticated.and.returnValue(false);
 
     // Act
     fixture.detectChanges();
@@ -231,7 +177,7 @@ describe('AppComponent', () => {
   it('should display logout button when user is authenticated', () => {
     // Arrange
     const fixture = TestBed.createComponent(AppComponent);
-    mockUserService.isAuthenticated.and.returnValue(true);
+    (isAuthenticatedSignal as any).set(true);
 
     // Act
     fixture.detectChanges();
@@ -245,35 +191,64 @@ describe('AppComponent', () => {
 
   it('should show maintenance banner when feature flag is enabled', () => {
     // Arrange
-    Object.defineProperty(mockFeatureFlagService, 'showMaintenanceBanner', {
-      get: () => true,
-    });
     const fixture = TestBed.createComponent(AppComponent);
+    (showMaintenanceBannerSignal as any).set(true);
 
     // Act
     fixture.detectChanges();
 
     // Assert
     const bannerElement = fixture.debugElement.query(
-      By.css('app-maintenance-banner'),
+      By.css('app-banner[type="maintenance"]'),
     );
     expect(bannerElement).toBeTruthy();
   });
 
   it('should hide maintenance banner when feature flag is disabled', () => {
     // Arrange
-    Object.defineProperty(mockFeatureFlagService, 'showMaintenanceBanner', {
-      get: () => false,
-    });
     const fixture = TestBed.createComponent(AppComponent);
+    (showMaintenanceBannerSignal as any).set(false);
 
     // Act
     fixture.detectChanges();
 
     // Assert
     const bannerElement = fixture.debugElement.query(
-      By.css('app-maintenance-banner'),
+      By.css('app-banner[type="maintenance"]'),
     );
     expect(bannerElement).toBeFalsy();
+  });
+
+  it('should show error banner when there is an error', () => {
+    // Arrange
+    const fixture = TestBed.createComponent(AppComponent);
+    (errorSignal as any).set('Authentication failed');
+
+    // Act
+    fixture.detectChanges();
+
+    // Assert
+    const errorBanner = fixture.debugElement.query(
+      By.css('app-banner[type="error"]'),
+    );
+    expect(errorBanner).toBeTruthy();
+    expect(errorBanner.componentInstance.message()).toContain(
+      'Authentication failed',
+    );
+  });
+
+  it('should not show error banner when there is no error', () => {
+    // Arrange
+    const fixture = TestBed.createComponent(AppComponent);
+    (errorSignal as any).set(null);
+
+    // Act
+    fixture.detectChanges();
+
+    // Assert
+    const errorBanner = fixture.debugElement.query(
+      By.css('app-banner[type="error"]'),
+    );
+    expect(errorBanner).toBeFalsy();
   });
 });

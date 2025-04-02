@@ -1,39 +1,53 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  OnInit,
   computed,
+  inject,
+  resource,
+  signal,
 } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { UserService } from './services/user.service';
 import { UserRole } from './types/user-role.type';
 import { FeatureFlagService } from './services/feature-flag.service';
-import { MaintenanceBannerComponent } from './maintenance-banner/maintenance-banner.component';
+import { BannerComponent } from './banner/banner.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterOutlet, MaintenanceBannerComponent],
+  imports: [RouterLink, RouterOutlet, BannerComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AppComponent implements OnInit {
+export class AppComponent {
   title = 'azure-static-webapp-auth';
 
-  readonly authenticated = computed(() => this.isAuthenticated());
+  // Services
+  readonly userService = inject(UserService);
+  readonly featureFlagService = inject(FeatureFlagService);
+
+  // Signals
   readonly hasAdminRole = computed(() => this.hasRole('admin'));
   readonly hasFreeRole = computed(() => this.hasRole('free'));
   readonly hasPremiumRole = computed(() => this.hasRole('premium'));
 
-  constructor(
-    private readonly userService: UserService,
-    public featureFlagService: FeatureFlagService,
-  ) {}
+  readonly loadProfileState = signal<'idle' | 'loading'>('idle');
 
-  ngOnInit() {
-    this.userService?.fetchUserProfile().catch((error) => {
-      console.error('Error fetching user profile:', error);
-    });
+  // Resources
+  readonly userProfileResource = resource({
+    loader: async ({ abortSignal }) => {
+      this.loadProfileState.set('loading');
+      try {
+        await this.userService.loadCurrentUserProfile(abortSignal);
+        return this.userService.getUserProfile();
+      } finally {
+        this.loadProfileState.set('idle');
+      }
+    },
+  });
+
+  loadProfile(): void {
+    this.userProfileResource.reload();
   }
 
   login() {
@@ -41,16 +55,13 @@ export class AppComponent implements OnInit {
   }
 
   logout() {
-    this.userService?.logout();
+    this.userService.logout();
+    this.loadProfile();
   }
 
-  private hasRole(role: UserRole | UserRole[]): boolean {
+  hasRole(role: UserRole | UserRole[]): boolean {
     return Array.isArray(role)
       ? role.some((r) => this.userService?.hasRole(r))
       : (this.userService?.hasRole(role) ?? false);
-  }
-
-  isAuthenticated(): boolean {
-    return this.userService?.isAuthenticated() ?? false;
   }
 }

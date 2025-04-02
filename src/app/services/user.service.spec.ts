@@ -108,15 +108,58 @@ describe('UserService', () => {
         } as UserProfile,
       };
       fetchSpy.and.resolveTo({
+        ok: true,
         json: () => Promise.resolve(mockResponse),
       } as Response);
 
       // Act
-      await service.fetchUserProfile();
+      await service.loadCurrentUserProfile();
 
       // Assert
       expect(fetchSpy).toHaveBeenCalledWith('/.auth/me');
-      expect(service['getUserProfile']()).toEqual(mockResponse.clientPrincipal);
+      expect(service.userProfile()).toEqual(mockResponse.clientPrincipal);
+      expect(service.error()).toBeNull();
+    });
+
+    it('should set error when fetch fails', async () => {
+      // Arrange
+      const mockError = new Error('Network error');
+      fetchSpy.and.rejectWith(mockError);
+
+      // Act
+      let caughtError: Error | null = null;
+      try {
+        await service.loadCurrentUserProfile();
+      } catch (error) {
+        caughtError = error as Error;
+      }
+
+      // Assert
+      expect(fetchSpy).toHaveBeenCalledWith('/.auth/me');
+      expect(service.error()).toBe('Network error');
+      expect(caughtError).toBe(mockError);
+    });
+
+    it('should set error when response is not ok', async () => {
+      // Arrange
+      fetchSpy.and.resolveTo({
+        ok: false,
+        status: 401,
+        json: () => Promise.resolve({}),
+      } as Response);
+
+      // Act
+      let caughtError: Error | null = null;
+      try {
+        await service.loadCurrentUserProfile();
+      } catch (error) {
+        caughtError = error as Error;
+      }
+
+      // Assert
+      expect(fetchSpy).toHaveBeenCalledWith('/.auth/me');
+      expect(service.error()).toBe('HTTP error: 401');
+      expect(caughtError).toBeDefined();
     });
   });
 
@@ -148,7 +191,7 @@ describe('UserService', () => {
       expect(mockNavigationService.navigateToUrl).toHaveBeenCalledWith(
         '/.auth/logout',
       );
-      expect(service['getUserProfile']()).toBeNull();
+      expect(service.userProfile()).toBeNull();
     });
   });
 });

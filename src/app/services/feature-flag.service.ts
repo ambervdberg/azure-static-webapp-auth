@@ -18,6 +18,12 @@ export class FeatureFlagService {
     undefined,
   );
 
+  // Expose read-only signals
+  readonly isBetaPageEnabledState = this.isBetaPageEnabledSignal.asReadonly();
+  readonly showMaintenanceBannerState =
+    this.showMaintenanceBannerSignal.asReadonly();
+
+  // Keep getters for backward compatibility
   get isBetaPageEnabled(): boolean | undefined {
     return this.isBetaPageEnabledSignal();
   }

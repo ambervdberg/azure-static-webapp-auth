@@ -96,7 +96,7 @@ describe("UserService", () => {
 		});
 	});
 
-	describe("fetchUserProfile", () => {
+	describe("loadCurrentUserProfile", () => {
 		it("should fetch and set the user profile", async () => {
 			// Arrange
 			const mockResponse = {
@@ -116,7 +116,7 @@ describe("UserService", () => {
 			await service.loadCurrentUserProfile();
 
 			// Assert
-			expect(fetchSpy).toHaveBeenCalledWith("/.auth/me");
+			expect(fetchSpy).toHaveBeenCalledWith("/.auth/me", { cache: "no-cache", signal: null });
 			expect(service.userProfile()).toEqual(mockResponse.clientPrincipal);
 			expect(service.error()).toBeNull();
 		});
@@ -135,7 +135,7 @@ describe("UserService", () => {
 			}
 
 			// Assert
-			expect(fetchSpy).toHaveBeenCalledWith("/.auth/me");
+			expect(fetchSpy).toHaveBeenCalledWith("/.auth/me", { cache: "no-cache", signal: null });
 			expect(service.error()).toBe("Network error");
 			expect(caughtError).toBe(mockError);
 		});
@@ -157,7 +157,7 @@ describe("UserService", () => {
 			}
 
 			// Assert
-			expect(fetchSpy).toHaveBeenCalledWith("/.auth/me");
+			expect(fetchSpy).toHaveBeenCalledWith("/.auth/me", { cache: "no-cache", signal: null });
 			expect(service.error()).toBe("HTTP error: 401");
 			expect(caughtError).toBeDefined();
 		});
@@ -192,6 +192,36 @@ describe("UserService", () => {
 				"/.auth/logout",
 			);
 			expect(service.userProfile()).toBeNull();
+		});
+	});
+
+	describe("getUserProfile", () => {
+		it("should return the current user profile", () => {
+			// Arrange
+			const mockUserProfile: UserProfile = {
+				identityProvider: "aad",
+				userId: "user123",
+				userDetails: "user@example.com",
+				userRoles: ["admin"],
+			};
+			service["setUserProfile"](mockUserProfile);
+
+			// Act
+			const result = service.getUserProfile();
+
+			// Assert
+			expect(result).toEqual(mockUserProfile);
+		});
+
+		it("should return null when there is no user profile", () => {
+			// Arrange
+			service["setUserProfile"](null);
+
+			// Act
+			const result = service.getUserProfile();
+
+			// Assert
+			expect(result).toBeNull();
 		});
 	});
 });

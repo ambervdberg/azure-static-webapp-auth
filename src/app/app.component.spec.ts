@@ -34,7 +34,7 @@ describe("AppComponent", () => {
 		// Create service mocks with signals
 		mockUserService = jasmine.createSpyObj(
 			"UserService",
-			["fetchUserProfile", "login", "logout", "hasRole"],
+			 ["loadCurrentUserProfile", "login", "logout", "hasRole", "getUserProfile"],
 			{
 				isAuthenticated: isAuthenticatedSignal,
 				error: errorSignal,
@@ -227,7 +227,12 @@ describe("AppComponent", () => {
 	it("should show error banner when there is an error", () => {
 		// Arrange
 		const fixture = TestBed.createComponent(AppComponent);
-		errorSignal.set("Authentication failed");
+		const app = fixture.componentInstance;
+		
+		// Creating a mock resource with error
+		Object.defineProperty(app.userProfileResource, 'error', {
+			get: () => () => "Authentication failed"
+		});
 
 		// Act
 		fixture.detectChanges();
@@ -237,9 +242,8 @@ describe("AppComponent", () => {
 			By.css('app-banner[type="error"]'),
 		);
 		expect(errorBanner).toBeTruthy();
-		expect(errorBanner.componentInstance.message()).toContain(
-			"Authentication failed",
-		);
+				
+		expect(errorBanner.nativeElement.textContent).toContain("Authentication failed");
 	});
 
 	it("should not show error banner when there is no error", () => {
